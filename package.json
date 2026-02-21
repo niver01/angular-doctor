@@ -1,0 +1,21 @@
+{
+  "name": "angular-doctor",
+  "version": "0.1.0",
+  "description": "Workspace for the Angular Doctor CLI and analyzer tooling.",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm --filter @angular-doctor/cli dev",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "doctor": "pnpm --filter @angular-doctor/cli start --",
+    "doctor:fixture": "pnpm --filter @angular-doctor/cli start -- --project fixtures/sample-app"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}

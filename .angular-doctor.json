@@ -1,0 +1,8 @@
+{
+  "$schema": "https://example.com/angular-doctor.schema.json",
+  "templates": ["src/**/*.html"],
+  "rules": {
+    "core/template-parse": "error",
+    "core/change-detection-on-push": "warn"
+  }
+}
