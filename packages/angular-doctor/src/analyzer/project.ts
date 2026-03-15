@@ -69,8 +69,9 @@ export const getProjectSourceFiles = (
     .filter(
       (sf) =>
         !sf.isDeclarationFile &&
-        !sf.fileName.includes("node_modules") &&
-        !sf.fileName.endsWith(".spec.ts"),
+        !sf.fileName.includes("node_modules") 
+        // &&
+        // !sf.fileName.endsWith(".spec.ts"),
     );
 
 /**
