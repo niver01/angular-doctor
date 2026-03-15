@@ -5,6 +5,7 @@ import type { Logger } from "../utils/logger.js";
 import { A11Y_RULE_MODULES } from "./a11y/index.js";
 import { SECURITY_RULE_MODULES } from "./security/index.js";
 import { CORE_RULE_MODULES } from "./core/index.js";
+import { DEPRECATED_RULE_MODULES } from "./deprecations/index.js";
 
 export interface RuleContext {
   projectRoot: string;
@@ -39,6 +40,7 @@ export const builtinRules: RuleModule[] = [
   ...A11Y_RULE_MODULES,
   ...SECURITY_RULE_MODULES,
   ...CORE_RULE_MODULES,
+  ...DEPRECATED_RULE_MODULES,
 ];
 
 export const getEnabledRules = (
