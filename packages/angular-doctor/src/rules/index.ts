@@ -1,24 +1,23 @@
-import type * as ts from 'typescript';
-import type { TemplateInfo } from '../analyzer/templates.js';
-import type { Diagnostic, DiagnosticSeverity } from '../diagnostics/types.js';
-import type { Logger } from '../utils/logger.js';
-import { ChangeDetectionRule } from './core/change-detection-rule.js';
-import { TemplateParseRule } from './core/template-parse-rule.js';
-import { ImgAltRule } from './a11y/img-alt-rule.js';
-import { ButtonContentRule } from './a11y/button-content-rule.js';
-import { FormFieldLabelRule } from './a11y/form-field-label-rule.js';
-import { NoInnerHtmlRule } from './security/no-inner-html-rule.js';
-import { NoBypassSecurityTrustRule } from './security/no-bypass-security-trust-rule.js';
-import { NoDirectDomAccessRule } from './security/no-direct-dom-access-rule.js';
+import type * as ts from "typescript";
+import type { TemplateInfo } from "../analyzer/templates.js";
+import type { Diagnostic, DiagnosticSeverity } from "../diagnostics/types.js";
+import type { Logger } from "../utils/logger.js";
+import { A11Y_RULE_MODULES } from "./a11y/index.js";
+import { SECURITY_RULE_MODULES } from "./security/index.js";
+import { CORE_RULE_MODULES } from "./core/index.js";
 
 export interface RuleContext {
   projectRoot: string;
   program: ts.Program | null;
   templates: TemplateInfo[];
-  ts: typeof import('typescript');
+  ts: typeof import("typescript");
   logger: Logger;
   severity: DiagnosticSeverity;
-  report: (finding: Omit<Diagnostic, 'ruleId' | 'severity'> & { severity?: DiagnosticSeverity }) => void;
+  report: (
+    finding: Omit<Diagnostic, "ruleId" | "severity"> & {
+      severity?: DiagnosticSeverity;
+    },
+  ) => void;
 }
 
 export interface RuleMeta {
@@ -33,32 +32,33 @@ export interface RuleModule {
   run: (context: RuleContext) => Promise<void> | void;
 }
 
-export type RuleSetting = DiagnosticSeverity | 'off';
+export type RuleSetting = DiagnosticSeverity | "off";
 export type RuleConfigMap = Record<string, RuleSetting | undefined>;
 
 export const builtinRules: RuleModule[] = [
-  TemplateParseRule,
-  ChangeDetectionRule,
-  ImgAltRule,
-  ButtonContentRule,
-  FormFieldLabelRule,
-  NoInnerHtmlRule,
-  NoBypassSecurityTrustRule,
-  NoDirectDomAccessRule
+  ...A11Y_RULE_MODULES,
+  ...SECURITY_RULE_MODULES,
+  ...CORE_RULE_MODULES,
 ];
 
-export const getEnabledRules = (config: RuleConfigMap = {}): Array<{
+export const getEnabledRules = (
+  config: RuleConfigMap = {},
+): Array<{
   rule: RuleModule;
   severity: DiagnosticSeverity;
 }> => {
   return builtinRules
     .map((rule) => {
       const override = config[rule.meta.id];
-      if (override === 'off') {
+      if (override === "off") {
         return null;
       }
-      const severity = (override as DiagnosticSeverity) ?? rule.meta.recommended;
+      const severity =
+        (override as DiagnosticSeverity) ?? rule.meta.recommended;
       return { rule, severity };
     })
-    .filter((entry): entry is { rule: RuleModule; severity: DiagnosticSeverity } => Boolean(entry));
+    .filter(
+      (entry): entry is { rule: RuleModule; severity: DiagnosticSeverity } =>
+        Boolean(entry),
+    );
 };
