@@ -7,6 +7,9 @@ import { TemplateParseRule } from './core/template-parse-rule.js';
 import { ImgAltRule } from './a11y/img-alt-rule.js';
 import { ButtonContentRule } from './a11y/button-content-rule.js';
 import { FormFieldLabelRule } from './a11y/form-field-label-rule.js';
+import { NoInnerHtmlRule } from './security/no-inner-html-rule.js';
+import { NoBypassSecurityTrustRule } from './security/no-bypass-security-trust-rule.js';
+import { NoDirectDomAccessRule } from './security/no-direct-dom-access-rule.js';
 
 export interface RuleContext {
   projectRoot: string;
@@ -38,7 +41,10 @@ export const builtinRules: RuleModule[] = [
   ChangeDetectionRule,
   ImgAltRule,
   ButtonContentRule,
-  FormFieldLabelRule
+  FormFieldLabelRule,
+  NoInnerHtmlRule,
+  NoBypassSecurityTrustRule,
+  NoDirectDomAccessRule
 ];
 
 export const getEnabledRules = (config: RuleConfigMap = {}): Array<{
