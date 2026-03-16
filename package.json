@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "description": "Workspace for the Angular Doctor CLI and analyzer tooling.",
   "private": true,
+  "author": {
+    "email": "niverquispe.qa@gmail.com",
+    "name": "Niver",
+    "url": "https://github.com/niver01"
+  },
   "packageManager": "pnpm@9.0.0",
   "workspaces": [
     "packages/*"
