@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+// shebang is injected by tsup banner — do not duplicate here
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { Command } from 'commander';

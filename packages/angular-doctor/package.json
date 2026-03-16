@@ -2,6 +2,17 @@
   "name": "@angular-doctor/cli",
   "version": "0.1.0",
   "description": "Static analysis CLI that detects Angular antipatterns.",
+  "license": "MIT",
+  "keywords": [
+    "angular",
+    "cli",
+    "linter",
+    "static-analysis",
+    "antipatterns",
+    "best-practices",
+    "a11y",
+    "security"
+  ],
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -27,7 +38,12 @@
     "start": "node dist/cli.js",
     "lint": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest watch"
+    "test:watch": "vitest watch",
+    "prepublishOnly": "pnpm build && pnpm lint && pnpm test",
+    "pack:dry": "npm pack --dry-run"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
     "@angular/compiler": "^17.3.0",

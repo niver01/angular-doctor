@@ -13,7 +13,12 @@
     "lint": "pnpm -r lint",
     "test": "pnpm -r test",
     "doctor": "pnpm --filter @angular-doctor/cli start --",
-    "doctor:fixture": "pnpm --filter @angular-doctor/cli start -- --project fixtures/sample-app"
+    "doctor:fixture": "pnpm --filter @angular-doctor/cli build && pnpm --filter @angular-doctor/cli start -- --project fixtures/sample-app",
+    "link:cli": "pnpm build && npm link packages/angular-doctor",
+    "unlink:cli": "npm unlink -g @angular-doctor/cli",
+    "pack": "pnpm --filter @angular-doctor/cli pack:dry",
+    "publish:cli": "pnpm --filter @angular-doctor/cli publish --no-git-checks",
+    "release": "pnpm build && pnpm --filter @angular-doctor/cli publish --no-git-checks"
   },
   "engines": {
     "node": ">=18.18.0"

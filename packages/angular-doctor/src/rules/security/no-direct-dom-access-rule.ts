@@ -43,7 +43,6 @@ export const NoDirectDomAccessRule: RuleModule = {
     const tsApi = context.ts;
 
     for (const sourceFile of getProjectSourceFiles(context.program)) {
-      console.log({ fileName: sourceFile.fileName });
       const visit = (node: ts.Node): void => {
         // Pattern 1: assignment to x.nativeElement.innerHTML / outerHTML
         // x.nativeElement.innerHTML = ...
